@@ -1,0 +1,12 @@
+# compiled binaries
+/bin/
+*.exe
+
+# local runtime data (RustFS/ES volumes added later)
+/data/
+
+# env files with secrets
+.env
+
+# JetBrains IDE files
+/.idea/

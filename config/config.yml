@@ -1,0 +1,7 @@
+log:
+  level: info
+
+http:
+    timeout: 15s
+    user_agent: "tg-profile-worker/1.0"
+    max_redirects: 3

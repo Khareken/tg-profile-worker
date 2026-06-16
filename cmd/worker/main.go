@@ -12,5 +12,5 @@ func main() {
 		fmt.Println("config load err:", err)
 		return
 	}
-	fmt.Printf("config loaded: %s\n", cfg)
+	fmt.Printf("config loaded: %+v\n", cfg)
 }

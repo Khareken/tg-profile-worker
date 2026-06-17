@@ -1,16 +1,21 @@
 package main
 
 import (
-	"fmt"
+	"log/slog"
+	"os"
 
 	"github.com/Khareken/tg-profile-worker/pkg/config"
+	"github.com/Khareken/tg-profile-worker/pkg/logger"
 )
 
 func main() {
 	cfg, err := config.Load("config/config.yml")
 	if err != nil {
-		fmt.Println("config load err:", err)
-		return
+		slog.Error("config load err", "error", err)
+		os.Exit(1)
 	}
-	fmt.Printf("config loaded: %+v\n", cfg)
+
+	log := logger.New(cfg.Log.Level)
+	log.Info("worker starting", slog.Duration("http_timeout", cfg.HTTP.Timeout),
+		slog.String("user_agent", cfg.HTTP.UserAgent))
 }
